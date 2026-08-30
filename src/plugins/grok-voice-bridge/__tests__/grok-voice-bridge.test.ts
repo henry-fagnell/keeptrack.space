@@ -19,13 +19,9 @@ describe('GrokVoiceBridge', () => {
   beforeEach(() => {
     setupDefaultHtml();
     Object.defineProperty(window, 'isSecureContext', { value: true, writable: true, configurable: true });
-    vi.stubGlobal('AudioContext', MockAudioContext);
+    Object.defineProperty(window, 'AudioContext', { value: MockAudioContext, writable: true, configurable: true });
     resume.mockClear();
     plugin = new GrokVoiceBridge();
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
   });
 
   standardPluginSuite(GrokVoiceBridge, 'GrokVoiceBridge');

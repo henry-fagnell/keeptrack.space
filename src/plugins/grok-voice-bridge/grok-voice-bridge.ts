@@ -104,6 +104,8 @@ export class GrokVoiceBridge extends KeepTrackPlugin {
     }
 
     this.audioContext_ ??= new AudioContextCtor();
-    void this.audioContext_.resume();
+    this.audioContext_.resume().catch(() => {
+      // Gesture already consumed; a later click can retry.
+    });
   }
 }
