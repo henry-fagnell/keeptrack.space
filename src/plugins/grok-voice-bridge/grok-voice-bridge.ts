@@ -42,6 +42,7 @@ export class GrokVoiceBridge extends KeepTrackPlugin {
       const wrapper = document.createElement('div');
 
       wrapper.id = GrokVoiceBridge.OVERLAY_ID;
+      wrapper.classList.add('start-hidden');
       wrapper.innerHTML = html`
         <div class="grok-voice-overlay-field">
           <span class="grok-voice-overlay-label">Operator</span>
@@ -73,7 +74,9 @@ export class GrokVoiceBridge extends KeepTrackPlugin {
 
   onBottomIconClick(): void {
     if (this.isCompatibilityIssue_) {
-      errorManagerInstance.warn('Voice is unavailable outside a secure context.');
+      const isInsecureContext = !window.isSecureContext && !settingsManager.offlineMode;
+
+      errorManagerInstance.warn(isInsecureContext ? 'Voice is unavailable outside a secure context.' : 'Voice is unavailable.');
       this.shakeBottomIcon();
 
       return;
@@ -81,11 +84,13 @@ export class GrokVoiceBridge extends KeepTrackPlugin {
 
     try {
       this.resumeAudioContext_();
+      getEl(GrokVoiceBridge.OVERLAY_ID, true)?.classList.toggle('start-hidden', !this.isMenuButtonActive);
     } catch {
       errorManagerInstance.warn('Voice is unavailable.');
       this.setBottomIconToDisabled();
       this.shakeBottomIcon();
       this.isCompatibilityIssue_ = true;
+      getEl(GrokVoiceBridge.OVERLAY_ID, true)?.classList.add('start-hidden');
     }
   }
 

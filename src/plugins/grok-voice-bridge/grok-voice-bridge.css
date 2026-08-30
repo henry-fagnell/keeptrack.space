@@ -18,6 +18,11 @@
   line-height: 1.35;
 }
 
+/* .start-hidden must beat #grok-voice-overlay { display: flex }. */
+#grok-voice-overlay.start-hidden {
+  display: none;
+}
+
 .grok-voice-overlay-field {
   display: flex;
   flex-direction: column;
