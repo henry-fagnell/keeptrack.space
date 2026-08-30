@@ -1,4 +1,5 @@
 import { pluginManifest } from '@app/plugins/plugin-manifest';
+import { externalPluginManifest } from '@app/plugins/plugin-manifest.external.generated';
 
 /*
  * The plugin manifest is the single source of truth for plugin registration.
@@ -59,6 +60,22 @@ describe('pluginManifest', () => {
 
     expect(keys).toContain('SelectSatManager');
     expect(keys).toContain('Telemetry');
+  });
+
+  it('registers GrokVoiceBridge immediately before Onboarding', () => {
+    const keys = pluginManifest.map((d) => d.configKey);
+    const grokIndex = keys.indexOf('GrokVoiceBridge');
+    const onboardingIndex = keys.indexOf('OnboardingPlugin');
+
+    expect(grokIndex).toBeGreaterThan(-1);
+    expect(onboardingIndex).toBe(grokIndex + 1);
+  });
+
+  it('keeps Onboarding last among built-in plugins', () => {
+    const onboardingIndex = pluginManifest.findIndex((d) => d.configKey === 'OnboardingPlugin');
+
+    expect(onboardingIndex).toBeGreaterThan(-1);
+    expect(pluginManifest.slice(onboardingIndex + 1)).toEqual(externalPluginManifest);
   });
 
   it('every OSS import thunk resolves to a module exporting its named class', async () => {
