@@ -1,0 +1,41 @@
+/* Mute-safe Voice overlay — sits above #nav-footer / the bottom icon bar. */
+#grok-voice-overlay {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--bottom-menu-height, 150px) + 24px);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  pointer-events: none;
+  padding: 10px 14px;
+  color: #fff;
+  background: color-mix(in srgb, var(--color-dark-background) 88%, transparent);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.grok-voice-overlay-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  max-width: 360px;
+  gap: 2px;
+}
+
+.grok-voice-overlay-label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+#grok-voice-operator,
+#grok-voice-grok,
+#grok-voice-tool {
+  min-height: 1.2em;
+  word-break: break-word;
+}

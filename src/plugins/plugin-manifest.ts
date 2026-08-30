@@ -1000,6 +1000,13 @@ export const pluginManifest: PluginDescriptor[] = [
     defaultConfig: { enabled: false, order: 950 },
   },
 
+  {
+    configKey: 'GrokVoiceBridge',
+    ossImport: () => import('./grok-voice-bridge/grok-voice-bridge'),
+    ossClassName: 'GrokVoiceBridge',
+    defaultConfig: { enabled: true, order: 900 },
+  },
+
   // ── Onboarding (last: its tour targets look up other plugins) ─────────────
   {
     configKey: 'OnboardingPlugin',
